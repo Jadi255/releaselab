@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>ReleaseLab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="toolbar">
+  <div class="brand">Release<b>Lab</b></div>
+  <button id="btnOpen" title="Open (Ctrl+O)">Open</button>
+  <button id="btnSave" title="Save (Ctrl+S)">Save</button>
+  <button id="btnImport" title="Load an Excel or CSV file">Import Excel / CSV</button>
+  <button id="btnExport" title="Export results">Export ▾</button>
+  <div id="progress" hidden><div><span id="progressBar"></span></div><span id="progressMsg"></span></div>
+  <span class="grow"></span>
+  <span id="status"></span>
+  <button id="btnSettings" title="Calculation settings">⚙ Settings</button>
+  <button id="btnHelp" aria-haspopup="menu" aria-expanded="false">Help ▾</button>
+  <button id="btnAbout" aria-haspopup="menu" aria-expanded="false">About ▾</button>
+</header>
+<div id="layout">
+  <section id="sheetPane"><div id="sheetHost"></div></section>
+  <div id="splitter"></div>
+  <section id="viewPane">
+    <nav id="viewTabs">
+      <button data-view="release" class="active">Release</button>
+      <button data-view="cost">Cost (MTC)</button>
+      <button data-view="models">Model fits</button>
+      <button id="btnFull" title="Expand to full window" aria-label="Expand to full window" style="margin-left:auto">⤢</button>
+    </nav>
+    <div id="viewBody"></div>
+  </section>
+</div>
+<aside id="drawer" hidden></aside>
+<div id="menu" hidden role="menu"></div>
+<div id="dlg" hidden><div class="dlgbox" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="dlghead"><h2 id="dlgTitle"></h2><button id="dlgClose" aria-label="Close">Close</button></div><div id="dlgBody"></div></div></div>
+<script src="plot.js"></script>
+<script src="grid.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

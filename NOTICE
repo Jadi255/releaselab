@@ -1,0 +1,9 @@
+ReleaseLab
+Copyright 2026 Jehad Nasereddin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party software distributed under its own licences, including
+Electron (MIT) and its bundled Chromium components, and the SheetJS community
+edition (Apache-2.0). Their licence texts ship with the application in
+LICENSE.electron.txt, LICENSES.chromium.html and the node_modules folders.

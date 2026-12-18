@@ -1,0 +1,91 @@
+{
+  "name": "releaselab",
+  "version": "0.7.0",
+  "description": "ReleaseLab: spreadsheet-style drug release analysis (kinetic model fitting and marginal time-cost)",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/"
+  },
+  "author": "Jehad Nasereddin",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "ReleaseLab",
+  "build": {
+    "appId": "edu.meu.releaselab",
+    "productName": "ReleaseLab",
+    "copyright": "Jehad Nasereddin",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/.cache",
+      "!**/test/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "ReleaseLab-${version}-win-x64.${ext}",
+      "icon": "build/icon.ico"
+    },
+    "asar": false,
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ReleaseLab-Setup-${version}.${ext}",
+      "shortcutName": "ReleaseLab",
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "fileAssociations": [
+      {
+        "ext": "rlab",
+        "name": "ReleaseLab project",
+        "description": "ReleaseLab project",
+        "role": "Editor",
+        "icon": "build/rlab.ico"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "build/rlab.ico",
+        "to": "rlab.ico"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "NOTICE",
+        "to": "NOTICE"
+      }
+    ]
+  }
+}
