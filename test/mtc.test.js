@@ -118,3 +118,17 @@ test('level grid runs to the top even when Q_start is not a multiple of dQ', () 
   assert.equal(M.levelGrid(45, 2, 1).pop(), 45);
   assert.equal(M.levelGrid(44.9, 2.5, 0).pop(), 42.5);
 });
+
+test('cost ratio over the common window: flat cost gives 1, and it is unchanged by a time rescale', () => {
+  const z = desc1(ladder((t) => 100 * t / 480)), a = desc1(ladder((t) => 100 * Math.sqrt(t / 480))), b = desc1(ladder((t) => 100 * Math.sqrt(t / 480), 8));
+  assert.ok(Math.abs(z.costRatio.v - 1) < 0.01);
+  assert.ok(Math.abs(a.costRatio.v - b.costRatio.v) < 1e-6);
+  assert.ok(a.costRatio.from < a.costRatio.to);
+});
+test('cost ratios of the infill tablets agree with the spec (common window 6.25 to 16.25 %)', () => {
+  const fs = require('fs'); if (!fs.existsSync('/tmp/infill.json')) return;
+  const rows = require('/tmp/infill.json').slice(1, 12), t = rows.map((r) => r[0]);
+  const S = { robustIter: 0, combine: 'mean', dQ: 2.5, qStart: 0, spanStep: 0.01 };
+  const res = [1, 3, 5].map((c, k) => M.runProfile({ name: 'p' + k, t, m: rows.map((r) => r[c]) }, S)), cmp = M.compareProfiles(res);
+  [1.093, 1.429, 4.154].forEach((e, i) => assert.ok(Math.abs(cmp.perProfile[i].costRatio.v - e) < 0.002));
+});

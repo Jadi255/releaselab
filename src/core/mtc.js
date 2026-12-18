@@ -179,6 +179,21 @@ function avgBetween(res, ia, ib, reachMin) {
   return { v: r.med, lo: r.lo, hi: r.hi, from: res.mid[ia], to: res.mid[ib] };
 }
 
+/**
+ * Cost ratio between two levels of one profile: c(b) / c(a) per span, then combined across spans (mean or median) with the
+ * min-max range. A span contributes only if both costs are finite and positive; shown only if at least reachMin of the spans do.
+ */
+function ratioBetween(res, ia, ib, reachMin) {
+  useCombine(res.settings);
+  if (ia === undefined || ib === undefined || ia < 0 || ib < 0 || ia === ib) return null;
+  const rm = reachMin === undefined ? 0.9 : reachMin;
+  const vals = [];
+  res.C.forEach((row) => { const c0 = row[ia], c1 = row[ib]; if (Number.isFinite(c0) && Number.isFinite(c1) && c0 > 0 && c1 > 0) vals.push(c1 / c0); });
+  if (!res.C.length || vals.length / res.C.length < rm) return null;
+  const r = rng(vals);
+  return { v: r.med, lo: r.lo, hi: r.hi, from: res.mid[ia], to: res.mid[ib] };
+}
+
 function compareProfiles(results) {
   if (results.length) useCombine(results[0].settings);
   const sets = results.map((r) => new Set(supported(r).map((i) => r.mid[i])));
@@ -192,7 +207,8 @@ function compareProfiles(results) {
     const own = supported(r);
     const full = own.length >= 1 ? avgBetween(r, own[0], own[own.length - 1], rm) : null;
     return { name: r.name, normalised: { mid: commonMid, c: cols.map((x) => x.med), lo: cols.map((x) => x.lo), hi: cols.map((x) => x.hi) },
-      cAvg: full, cAvgCommon: win };
+      cAvg: full, cAvgCommon: win,
+      costRatio: ix.length >= 2 ? ratioBetween(r, ix[0], ix[ix.length - 1], rm) : null };
   });
   return { commonMid, perProfile };
 }
@@ -261,7 +277,7 @@ function describeProfile(res, cmp) {
   const d = {
     cost_first_level: first !== undefined ? res.c[first] : NaN,
     q_first: first !== undefined ? res.mid[first] : NaN,
-    cAvg: cmp ? cmp.cAvg : null, cAvgCommon: cmp ? cmp.cAvgCommon : null,
+    cAvg: cmp ? cmp.cAvg : null, cAvgCommon: cmp ? cmp.cAvgCommon : null, costRatio: cmp ? cmp.costRatio : null,
     ceiling: res.ceiling,
     tx: txMetrics(res, S.txLevels || [10, 50, 90], S.reachMin),
   };
@@ -270,5 +286,5 @@ function describeProfile(res, cmp) {
 
 module.exports = {
   DEFAULTS, withDefaults, bandWidths, levelGrid, costsFromTimes, costAtQ, txMetrics,
-  analyseProfile, runProfile: analyseProfile, compareProfiles, describeProfile, avgBetween, supported,
+  analyseProfile, runProfile: analyseProfile, compareProfiles, describeProfile, avgBetween, ratioBetween, supported,
 };

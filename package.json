@@ -1,6 +1,6 @@
 {
   "name": "releaselab",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "ReleaseLab: spreadsheet-style drug release analysis (kinetic model fitting and marginal time-cost)",
   "main": "src/main/main.js",
   "scripts": {
