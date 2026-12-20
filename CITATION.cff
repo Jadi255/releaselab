@@ -16,6 +16,7 @@ authors:
 version: 0.7.1
 date-released: 2026-12-20
 license: Apache-2.0
+doi: "10.5281/zenodo.25443834"
 repository-code: "https://github.com/Jadi255/releaselab"
 url: "https://github.com/Jadi255/releaselab"
 keywords:
