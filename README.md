@@ -1,5 +1,7 @@
 # ReleaseLab
 
+[![DOI](https://zenodo.org/badge/github/1501943430.svg)](https://doi.org/10.5281/zenodo.25443833)
+
 A spreadsheet-style desktop app for drug release (dissolution) analysis. It runs the model-free **marginal time-cost (MTC)** analysis next to classic **kinetic model fitting**, as a replacement for DDSolver.
 
 Built with Electron. Author: Jehad Nasereddin.
@@ -59,6 +61,10 @@ The Windows installer is made from `dist/win-unpacked` with NSIS.
 - Nothing is extrapolated. A cost at an amount released the data do not reach is shown as "–".
 - The defaults follow the manuscript: six spans (0.4 to 0.9, step 0.1), no robustness iterations, 2 % levels starting at 1 %, spans combined by the mean. They can be changed in Settings.
 - C′ depends on release speed and on the levels it is taken between, so compare it between formulations only over the same levels (C′_common).
+
+## Citing
+
+If you use ReleaseLab, please cite it. Every release is archived on Zenodo. The badge above links to the DOI that always resolves to the latest version. Version 0.7.1 has its own DOI: [10.5281/zenodo.25443834](https://doi.org/10.5281/zenodo.25443834). GitHub's "Cite this repository" button reads `CITATION.cff`. If you use the marginal time-cost method, please also cite the article listed there.
 
 ## License
 
