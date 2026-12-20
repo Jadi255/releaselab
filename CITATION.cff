@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use ReleaseLab in your work, please cite it using the metadata below. If you use the marginal time-cost method, please also cite the article listed under references."
+type: software
+title: "ReleaseLab"
+abstract: >-
+  ReleaseLab is a desktop application for analysing drug release and
+  dissolution profiles in a spreadsheet-style interface. It computes the
+  model-free marginal time-cost (MTC) transform (LOWESS smoothing, isotonic
+  regression and monotone cubic interpolation over a range of smoothing
+  spans) and fits standard kinetic release models, with goodness-of-fit
+  comparison and Excel export.
+authors:
+  - family-names: Nasereddin
+    given-names: Jehad
+    affiliation: "Department of Pharmaceutical Technology and Cosmetics, Faculty of Pharmacy, Middle East University, Amman, Jordan"
+version: 0.7.1
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/Jadi255/releaselab"
+url: "https://github.com/Jadi255/releaselab"
+keywords:
+  - drug release
+  - dissolution
+  - marginal time-cost
+  - pharmaceutics
+  - Electron
+references:
+  - type: article
+    title: "Marginal Time-Cost Transform: A Model-Free Framework for Characterising Drug Release"
+    authors:
+      - family-names: Nasereddin
+        given-names: Jehad
+    journal: "Pharmaceutics"
+    volume: 18
+    issue: 12
+    year: 2026
+    month: 12
+    doi: "10.3390/pharmaceutics18121569"
